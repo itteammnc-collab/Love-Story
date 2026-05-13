@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Love Story</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Admin Navigation -->
+    <nav class="admin-navbar">
+        <div class="container">
+            <div class="admin-logo">Admin Panel</div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <span id="admin-user" style="color: white; margin-right: 1rem;"></span>
+                <a href="../index.html" class="btn btn-outline" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> View Site
+                </a>
+                <button id="logout-btn" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <ul class="admin-menu">
+                <li>
+                    <a href="#dashboard" class="active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#story" data-section="story">
+                        <i class="fas fa-heart"></i>
+                        <span>Manage Story</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#gallery" data-section="gallery">
+                        <i class="fas fa-images"></i>
+                        <span>Manage Gallery</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="admin-section">
+                <h2 style="font-family: 'Dancing Script', cursive; color: var(--dark-pink); margin-bottom: 2rem;">Dashboard</h2>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number" id="story-count">0</span>
+                        <span class="stat-label">Story Events</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="gallery-count">0</span>
+                        <span class="stat-label">Gallery Photos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">2</span>
+                        <span class="stat-label">Page Views</span>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="admin-card">
+                    <h3>Quick Actions</h3>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                        <button class="admin-btn btn-primary" onclick="showAddStoryModal()">
+                            <i class="fas fa-plus"></i> Add Story Event
+                        </button>
+                        <button class="admin-btn btn-success" onclick="showAddPhotoModal()">
+                            <i class="fas fa-camera"></i> Add Photo
+                        </button>
+                        <button class="admin-btn btn-secondary" onclick="exportData()">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="admin-card">
+                    <h3>Recent Updates</h3>
+                    <div id="recent-activity">
+                        <p style="color: var(--text-light);">Loading recent activity...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Story Management Section -->
+            <section id="story-section" class="admin-section" style="display: none;">
+                <h2 style="font-family: 'Dancing Script', cursive; color: var(--dark-pink); margin-bottom: 2rem;">
+                    Manage Story Timeline
+                </h2>
+
+                <div class="admin-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                        <h3 style="margin: 0;">Story Events</h3>
+                        <button class="admin-btn btn-primary" onclick="showAddStoryModal()">
+                            <i class="fas fa-plus"></i> Add New Event
+                        </button>
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Title</th>
+                                    <th>Description</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="story-table-body">
+                                <tr>
+                                    <td colspan="4" style="text-align: center; padding: 2rem;">
+                                        <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary-pink);"></i>
+                                        <p>Loading story events...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery Management Section -->
+            <section id="gallery-section" class="admin-section" style="display: none;">
+                <h2 style="font-family: 'Dancing Script', cursive; color: var(--dark-pink); margin-bottom: 2rem;">
+                    Manage Gallery Photos
+                </h2>
+
+                <div class="admin-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                        <h3 style="margin: 0;">Photos</h3>
+                        <button class="admin-btn btn-success" onclick="showAddPhotoModal()">
+                            <i class="fas fa-camera"></i> Add New Photo
+                        </button>
+                    </div>
+
+                    <div class="gallery-grid" id="admin-gallery-grid" style="margin-top: 1.5rem;">
+                        <!-- Gallery items will be loaded here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add/Edit Story Modal -->
+    <div class="modal" id="story-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="story-modal-title">Add Story Event</h3>
+                <button class="modal-close" id="close-story-modal">&times;</button>
+            </div>
+            <form id="story-form">
+                <input type="hidden" id="story-id">
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-control" id="story-title" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input type="date" class="form-control" id="story-date" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" id="story-description" rows="4" required></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="admin-btn btn-secondary" onclick="closeStoryModal()">Cancel</button>
+                    <button type="submit" class="admin-btn btn-primary">Save Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Edit Photo Modal -->
+    <div class="modal" id="photo-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="photo-modal-title">Add Photo</h3>
+                <button class="modal-close" id="close-photo-modal">&times;</button>
+            </div>
+            <form id="photo-form">
+                <input type="hidden" id="photo-id">
+                <div class="form-group">
+                    <label class="form-label">Photo Title</label>
+                    <input type="text" class="form-control" id="photo-title" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Caption</label>
+                    <input type="text" class="form-control" id="photo-caption" placeholder="Optional">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Image URL</label>
+                    <input type="url" class="form-control" id="photo-url" placeholder="https://example.com/image.jpg" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Or Upload Image</label>
+                    <div class="file-upload">
+                        <label for="photo-upload" class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--primary-pink);"></i>
+                            <p>Click to upload or drag and drop</p>
+                        </label>
+                        <input type="file" id="photo-upload" class="file-upload-input" accept="image/*">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="admin-btn btn-secondary" onclick="closePhotoModal()">Cancel</button>
+                    <button type="submit" class="admin-btn btn-success">Save Photo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="notification" id="notification"></div>
+
+    <script src="../js/admin.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.1/gsap.min.js"></script>
+</body>
+</html>

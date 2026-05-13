@@ -1,0 +1,113 @@
+/* Responsive adjustments and media queries */
+@media (max-width: 768px) {
+    /* Navigation improvements */
+    .navbar .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Timeline mobile adjustments already in base */
+    .timeline-item {
+        width: 100%;
+        padding-left: 60px;
+    }
+
+    .timeline-heart {
+        left: 30px !important;
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+    }
+
+    /* Hero text scaling */
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    /* Gallery grid */
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    /* Section padding */
+    section {
+        padding: 3rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Small mobile devices */
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .timeline-content {
+        padding: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .timeline-title {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        width: 100%;
+        margin: 0.5rem 0;
+    }
+
+    .nav-links {
+        width: 100%;
+    }
+
+    .nav-links a {
+        display: block;
+        text-align: center;
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Large screens */
+@media (min-width: 1200px) {
+    .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .timeline-item {
+        max-width: 45%;
+    }
+}
+
+/* Print styles */
+@media print {
+    .navbar,
+    .lightbox,
+    .btn,
+    .admin-panel {
+        display: none;
+    }
+
+    .hero {
+        height: auto;
+        padding: 2rem 0;
+    }
+
+    .timeline::before {
+        left: 0;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 40px;
+    }
+}
