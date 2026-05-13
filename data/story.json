@@ -1,0 +1,72 @@
+[
+  {
+    "id": "1",
+    "title": "The First Meeting",
+    "date": "2024-01-15",
+    "description": "Our eyes met across the crowded coffee shop. You smiled, and I knew my life would never be the same. It was like time stood still when our gazes locked. That moment changed everything.",
+    "created": "2026-05-13T00:00:00.000Z"
+  },
+  {
+    "id": "2",
+    "title": "Our First Date",
+    "date": "2024-02-20",
+    "description": "Under the stars at the rooftop restaurant, we talked for hours and discovered our perfect harmony. Every word you spoke felt like music to my soul, and I never wanted the night to end.",
+    "created": "2026-05-13T00:00:00.000Z"
+  },
+  {
+    "id": "3",
+    "title": "I Love You",
+    "date": "2024-03-10",
+    "description": "Three simple words that changed everything. I love you, Jacob. I love you, Emma. Those words held our entire future, whispered on a spring evening that felt like destiny.",
+    "created": "2026-05-13T00:00:00.000Z"
+  },
+  {
+    "id": "4",
+    "title": "First Trip Together",
+    "date": "2024-05-15",
+    "description": "We traveled to the coast and watched the sunset hand in hand. The ocean waves seemed to dance to the rhythm of our hearts, creating a symphony of love that still echoes in my memory.",
+    "created": "2026-05-13T00:00:00.000Z"
+  },
+  {
+    "id": "5",
+    "title": "Meeting the Parents",
+    "date": "2024-07-20",
+    "description": "The nervous butterflies disappeared the moment I saw the warm smiles on your parents' faces. Welcoming each other into our families felt like completing another beautiful puzzle piece.",
+    "created": "2026-05-13T00:00:00.000Z"
+  },
+  {
+    "id": "6",
+    "title": "Moving In Together",
+    "date": "2024-09-01",
+    "description": "The day we turned a house into a home. Every box unpacked, every picture hung, filled our space with the warmth of our love. Our first home together became a canvas for our dreams.",
+    "created": "2026-05-13T00:00:00.000Z"
+  },
+  {
+    "id": "7",
+    "title": "First Christmas Together",
+    "date": "2024-12-25",
+    "description": "Wrapped in each other's arms, watching the snowfall, knowing I had found my home. The twinkling lights reflected in your eyes were more beautiful than any decoration.",
+    "created": "2026-05-13T00:00:00.000Z"
+  },
+  {
+    "id": "8",
+    "title": "One Year Anniversary",
+    "date": "2025-01-15",
+    "description": "365 days of love, laughter, and countless memories. We celebrated our first year with the same coffee from that first meeting spot, realizing our love had only grown stronger.",
+    "created": "2026-05-13T00:00:00.000Z"
+  },
+  {
+    "id": "9",
+    "title": "The Proposal",
+    "date": "2025-06-20",
+    "description": "Under a canopy of stars, with the soft glow of fairy lights, I asked you to be my forever. Your 'Yes' echoed through the night and became the sweetest sound I've ever heard.",
+    "created": "2026-05-13T00:00:00.000Z"
+  },
+  {
+    "id": "10",
+    "title": "Wedding Planning Begins",
+    "date": "2025-07-01",
+    "description": "We started planning our forever, choosing colors, venues, and dreams to weave into our perfect day. Every decision we made together felt like writing the first chapter of our new life.",
+    "created": "2026-05-13T00:00:00.000Z"
+  }
+]

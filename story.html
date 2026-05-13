@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story Timeline</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Emma & Jacob</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="story.html" class="active">Our Story</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="admin/login.html" target="_blank">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Story Section -->
+    <section class="story-section">
+        <div class="container">
+            <h2 class="section-title">Our Love Story</h2>
+            <p class="section-subtitle" style="text-align: center; max-width: 700px; margin: -2rem auto 3rem;">
+                Every chapter of our story is precious. Here's how it all began and how far we've come together.
+            </p>
+
+            <!-- Timeline Container -->
+            <div class="timeline" id="timeline-container">
+                <!-- Timeline items will be loaded from JSON -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section" style="background: var(--white); padding: 4rem 0;">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" data-count="1095">0</span>
+                    <span class="stat-label">Days Together</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-count="47">0</span>
+                    <span class="stat-label">Milestones</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-count="2">0</span>
+                    <span class="stat-label">In Love</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-count="1">0</span>
+                    <span class="stat-label">Forever</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-hearts">♥ ♥ ♥</div>
+                <p>Made with love by Emma & Jacob &copy; 2026</p>
+                <p class="footer-tagline">Forever & Always</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Load and display story timeline
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTimeline();
+            animateStats();
+        });
+
+        async function loadTimeline() {
+            let storyData;
+            const stored = localStorage.getItem('loveStory_story');
+
+            if (stored) {
+                storyData = JSON.parse(stored);
+            } else {
+                try {
+                    const response = await fetch('data/story.json');
+                    storyData = await response.json();
+                } catch (error) {
+                    console.error('Error loading story data:', error);
+                    showSampleTimeline();
+                    return;
+                }
+            }
+
+            const timelineContainer = document.getElementById('timeline-container');
+            timelineContainer.innerHTML = '';
+
+            // Sort by date
+            storyData.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            storyData.forEach((event, index) => {
+                const timelineItem = document.createElement('div');
+                timelineItem.className = 'timeline-item';
+                timelineItem.style.animationDelay = `${index * 0.1}s`;
+
+                timelineItem.innerHTML = `
+                    <div class="timeline-content">
+                        <div class="timeline-heart">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="timeline-date">${formatDate(event.date)}</div>
+                        <h4 class="timeline-title">${event.title}</h4>
+                        <p class="timeline-description">${event.description}</p>
+                    </div>
+                `;
+
+                timelineContainer.appendChild(timelineItem);
+            });
+        }
+
+        function showSampleTimeline() {
+            const sampleData = [
+                {
+                    date: "2024-01-15",
+                    title: "The First Meeting",
+                    description: "Our eyes met across the crowded coffee shop. You smiled, and I knew my life would never be the same."
+                },
+                {
+                    date: "2024-02-20",
+                    title: "Our First Date",
+                    description: "Under the stars at the rooftop restaurant, we talked for hours and discovered our perfect harmony."
+                },
+                {
+                    date: "2024-03-10",
+                    title: "I Love You",
+                    description: "Three simple words that changed everything. I love you, Jacob. I love you, Emma."
+                },
+                {
+                    date: "2024-12-25",
+                    title: "First Christmas Together",
+                    description: "Wrapped in each other's arms, watching the snowfall, knowing I had found my home."
+                }
+            ];
+
+            const timelineContainer = document.getElementById('timeline-container');
+            timelineContainer.innerHTML = '';
+
+            sampleData.forEach((event, index) => {
+                const timelineItem = document.createElement('div');
+                timelineItem.className = 'timeline-item';
+                timelineItem.style.animationDelay = `${index * 0.1}s`;
+
+                timelineItem.innerHTML = `
+                    <div class="timeline-content">
+                        <div class="timeline-heart">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="timeline-date">${formatDate(event.date)}</div>
+                        <h4 class="timeline-title">${event.title}</h4>
+                        <p class="timeline-description">${event.description}</p>
+                    </div>
+                `;
+
+                timelineContainer.appendChild(timelineItem);
+            });
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-number');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = parseInt(entry.target.getAttribute('data-count'));
+                        animateNumber(entry.target, target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            stats.forEach(stat => observer.observe(stat));
+        }
+
+        function animateNumber(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
+        }
+    </script>
+</body>
+</html>
